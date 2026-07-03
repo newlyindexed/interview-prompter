@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "alexander-project-c980a"
+  },
+  "targets": {
+    "alexander-project-c980a": {
+      "hosting": {
+        "interview-prompter": [
+          "interview-prompter"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

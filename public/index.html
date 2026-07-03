@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Prompter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Interview Prompter</h1>
+      <span class="badge">Record your responses</span>
+    </header>
+
+    <div id="welcome-screen" class="screen">
+      <div class="card">
+        <div class="icon-circle">🎤</div>
+        <h2>Welcome</h2>
+        <p>You'll be asked a series of interview questions. Your webcam will record your responses. Each question has a time limit — just answer naturally.</p>
+        <div class="form-group">
+          <label for="candidate-name">Your Name</label>
+          <input type="text" id="candidate-name" placeholder="Enter your full name" autocomplete="name">
+        </div>
+        <button id="start-btn" class="btn btn-primary">Start Interview</button>
+      </div>
+    </div>
+
+    <div id="camera-screen" class="screen hidden">
+      <div class="card">
+        <h2>Camera Check</h2>
+        <p>Make sure you're visible and well-lit. Click begin when ready.</p>
+        <div class="camera-container">
+          <video id="camera-preview" autoplay playsinline muted></video>
+        </div>
+        <button id="begin-btn" class="btn btn-primary">Begin Interview</button>
+      </div>
+    </div>
+
+    <div id="prompt-screen" class="screen hidden">
+      <div class="card prompt-card">
+        <span id="prompt-number" class="prompt-number"></span>
+        <h2 id="prompt-title"></h2>
+        <p id="prompt-hint" class="hint"></p>
+        <div class="timer-prep">
+          <span id="prompt-timer" class="timer-text"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="recording-screen" class="screen hidden">
+      <div class="recording-layout">
+        <div class="recording-main">
+          <div class="camera-container recording-cam">
+            <video id="rec-preview" autoplay playsinline muted></video>
+            <div class="rec-indicator">
+              <span class="rec-dot"></span>
+              REC
+            </div>
+          </div>
+          <div id="rec-timer-bar" class="timer-bar">
+            <div></div>
+          </div>
+          <span id="rec-timer-display" class="timer-live"></span>
+          <p id="rec-prompt-title" class="recording-prompt-text"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="complete-screen" class="screen hidden">
+      <div class="card">
+        <div class="icon-circle">✅</div>
+        <h2>Interview Complete</h2>
+        <p>Review your responses below. You can download individual recordings or all at once.</p>
+        <div id="recordings-list" class="recordings-list"></div>
+        <button class="btn btn-secondary" onclick="location.reload()">Start New Interview</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="prompts.js"></script>
+  <script src="recorder.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
